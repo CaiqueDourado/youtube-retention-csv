@@ -84,7 +84,7 @@ The API only hands retention data to the channel owner, so you need your own Goo
 2. Under **APIs & Services → Library**, enable two APIs: **YouTube Data API v3** and **YouTube Analytics API**.
 3. Under **APIs & Services → OAuth consent screen**, choose **External**, fill in the app name and your email, and add your own email under **Test users**.
 4. Under **APIs & Services → Credentials**, click **Create credentials → OAuth client ID**, type **Desktop app**.
-5. Download the JSON, rename it to `client_secrets.json`, and put it in the folder you run from (or in `--out-dir`).
+5. Download the JSON, rename it to `client_secrets.json`, and put it in the folder you run from (or in `--out-dir`). The file you downloaded should look like [`client_secrets.example.json`](client_secrets.example.json), with your real values in place of the placeholders.
 
 Your `client_secrets.json` and the `token.json` created on first run are private. This repository's `.gitignore` already ignores both, and the generated CSVs.
 

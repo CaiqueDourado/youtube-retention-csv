@@ -84,7 +84,7 @@ A API só entrega retenção para o dono do canal, então você precisa de uma c
 2. Em **APIs e serviços → Biblioteca**, ative duas APIs: **YouTube Data API v3** e **YouTube Analytics API**.
 3. Em **APIs e serviços → Tela de consentimento OAuth**, escolha o tipo **Externo**, preencha o nome do app e seu e-mail, e adicione o seu próprio e-mail em **Usuários de teste**.
 4. Em **APIs e serviços → Credenciais**, clique em **Criar credenciais → ID do cliente OAuth**, tipo **Aplicativo para computador** (Desktop).
-5. Baixe o JSON, renomeie para `client_secrets.json` e coloque na pasta de onde você roda (ou no `--out-dir`).
+5. Baixe o JSON, renomeie para `client_secrets.json` e coloque na pasta de onde você roda (ou no `--out-dir`). O arquivo baixado deve se parecer com o [`client_secrets.example.json`](client_secrets.example.json), com os seus valores reais no lugar dos placeholders.
 
 O seu `client_secrets.json` e o `token.json` criado na primeira execução são privados. O `.gitignore` deste repositório já ignora os dois, e os CSVs gerados.
 
