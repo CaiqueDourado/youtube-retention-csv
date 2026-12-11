@@ -74,6 +74,17 @@ flowchart TD
 pip install "youtube-retention-csv @ git+https://github.com/CaiqueDourado/youtube-retention-csv"
 ```
 
+From a clone of this repository, use a virtual environment so the Google libraries stay inside the project folder:
+
+```bash
+python -m venv .venv
+.venv\Scripts\Activate.ps1   # Windows PowerShell
+source .venv/bin/activate    # Linux / macOS
+pip install -e .
+```
+
+If PowerShell blocks the activation script, run `Set-ExecutionPolicy -Scope Process RemoteSigned` once in that terminal and activate again. While the environment is active, `(.venv)` shows at the start of the prompt. Next time, just activate and run; no reinstall needed.
+
 ## Your credential (one time)
 
 The API only hands retention data to the channel owner, so you need your own Google credential. Five minutes, once:

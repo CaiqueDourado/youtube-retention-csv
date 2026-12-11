@@ -74,6 +74,17 @@ flowchart TD
 pip install "youtube-retention-csv @ git+https://github.com/CaiqueDourado/youtube-retention-csv"
 ```
 
+A partir de um clone deste repositório, use um ambiente virtual para as bibliotecas do Google ficarem dentro da pasta do projeto:
+
+```bash
+python -m venv .venv
+.venv\Scripts\Activate.ps1   # Windows PowerShell
+source .venv/bin/activate    # Linux / macOS
+pip install -e .
+```
+
+Se o PowerShell bloquear o script de ativação, rode `Set-ExecutionPolicy -Scope Process RemoteSigned` uma vez naquele terminal e ative de novo. Com o ambiente ativo, aparece `(.venv)` no começo do prompt. Na próxima vez é só ativar e rodar, sem reinstalar.
+
 ## Sua credencial (uma vez só)
 
 A API só entrega retenção para o dono do canal, então você precisa de uma credencial sua do Google. Cinco minutos, uma vez:
