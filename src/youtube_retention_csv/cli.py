@@ -14,6 +14,9 @@ def main(argv=None):
                     "your YouTube channel into CSV.")
     parser.add_argument("--min-views", type=int, default=200,
                         help="only download videos with at least N views (default 200)")
+    parser.add_argument("--min-duration", type=int, default=0,
+                        help="only download videos longer than N seconds "
+                             "(default 0; use 60 to skip Shorts)")
     parser.add_argument("--out-dir", default=".",
                         help="folder for client_secrets.json, token.json and the CSVs "
                              "(default: current folder)")
@@ -21,7 +24,8 @@ def main(argv=None):
                         version="youtube-retention-csv " + __version__)
     args = parser.parse_args(argv)
     try:
-        summary = download(min_views=args.min_views, out_dir=args.out_dir)
+        summary = download(min_views=args.min_views,
+                           min_duration=args.min_duration, out_dir=args.out_dir)
     except (MissingCredential, NoChannel) as e:
         print(e, file=sys.stderr)
         return 1

@@ -86,6 +86,7 @@ def list_videos(youtube, log=print):
         page = resp.get("nextPageToken")
         if not page:
             break
+    ids = list(dict.fromkeys(ids))  # pages can overlap; one row per video
 
     videos = []
     for i in range(0, len(ids), 50):
@@ -101,6 +102,7 @@ def list_videos(youtube, log=print):
                 "views": int(v["statistics"].get("viewCount", 0)),
                 "url": "https://www.youtube.com/watch?v=" + v["id"],
             })
+    videos = list({v["video_id"]: v for v in videos}.values())
     videos.sort(key=lambda v: v["views"], reverse=True)
     return videos
 
@@ -141,7 +143,7 @@ def is_quota_error(error):
     return error.resp.status == 403 and b"quota" in error.content.lower()
 
 
-def download(min_views=200, out_dir=".", youtube=None, analytics=None,
+def download(min_views=200, min_duration=0, out_dir=".", youtube=None, analytics=None,
              log=print, sleep=time.sleep):
     """Write videos.csv and append every missing curve to retention.csv.
 
@@ -167,7 +169,8 @@ def download(min_views=200, out_dir=".", youtube=None, analytics=None,
     log("videos.csv written.")
 
     retention_file = out_dir / "retention.csv"
-    target = [v for v in videos if v["views"] >= min_views and v["duration_sec"] > 0]
+    target = [v for v in videos if v["views"] >= min_views
+              and v["duration_sec"] > min_duration]
     done = already_downloaded(retention_file)
     pending = [v for v in target if v["video_id"] not in done]
     already = len(done & {v["video_id"] for v in target})

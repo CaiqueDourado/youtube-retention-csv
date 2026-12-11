@@ -132,3 +132,15 @@ def test_quota_stop_keeps_what_was_downloaded(tmp_path):
 def test_retention_curve_parses_columns_by_name():
     points = retention_curve(FakeAnalytics(CURVES), "bbb")
     assert points == [(0.01, 0.9, None), (1.0, 0.2, None)]
+
+
+def test_duplicate_ids_and_min_duration(tmp_path):
+    videos = [video("aaa", 5000), video("aaa", 5000),
+              video("short", 9000, duration="PT30S")]
+    summary = download(min_views=200, min_duration=60, out_dir=tmp_path,
+                       youtube=FakeYouTube(videos),
+                       analytics=FakeAnalytics(CURVES),
+                       log=lambda *a: None, sleep=lambda s: None)
+    rows = read_csv(tmp_path / "videos.csv")
+    assert [r["video_id"] for r in rows].count("aaa") == 1
+    assert summary["downloaded"] == 1  # the Short is skipped by duration
